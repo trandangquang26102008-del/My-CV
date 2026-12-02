@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Phạm Hữu Hoà — Form khảo sát thị trường</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f4f6f4;
+        --surface:#ffffff;
+        --surface-2:#eef2ee;
+        --ink:#15211b;
+        --ink-soft:#48564e;
+        --ink-faint:#7c8a81;
+        --line:#d9e0da;
+        --accent:#0b7a55;
+        --accent-strong:#075c40;
+        --accent-soft:#e2f2ea;
+        --warn:#b3261e;
+        --warn-soft:#fbeae8;
+        --gold:#b97f10;
+        --radius:14px;
+        --shadow:0 1px 2px rgba(21,33,27,.05),0 8px 24px rgba(21,33,27,.06);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f1512;
+          --surface:#171f1a;
+          --surface-2:#1e2922;
+          --ink:#e8efe9;
+          --ink-soft:#b3c0b6;
+          --ink-faint:#84937f;
+          --line:#2b3a30;
+          --accent:#2fbf8f;
+          --accent-strong:#5ad3ab;
+          --accent-soft:#173528;
+          --warn:#ff9d94;
+          --warn-soft:#3a1f1c;
+          --gold:#e0aa3e;
+          --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+        font-size:16px;line-height:1.55;
+      }
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      .wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+
+      /* ---------- Header ---------- */
+      .hero{
+        background:var(--surface);border:1px solid var(--line);border-radius:18px;
+        padding:26px 24px 22px;box-shadow:var(--shadow);
+      }
+      .hero .kicker{
+        font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+        color:var(--accent);margin:0 0 8px;
+      }
+      .hero h1{font-size:1.65rem;line-height:1.25;font-weight:800;margin:0 0 10px}
+      .hero p.lead{color:var(--ink-soft);margin:0 0 16px;max-width:62ch}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+      .chip{
+        background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+        padding:6px 12px;font-size:.83rem;color:var(--ink-soft);
+      }
+      .chip b{color:var(--ink);font-weight:600}
+      .hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+      .btn{
+        appearance:none;border:1px solid transparent;border-radius:10px;cursor:pointer;
+        font:inherit;font-weight:600;font-size:.95rem;padding:10px 18px;min-height:44px;
+        display:inline-flex;align-items:center;gap:8px;justify-content:center;
+        transition:background .15s ease,border-color .15s ease;
+      }
+      .btn-primary{background:var(--accent);color:#fff}
+      .btn-primary:hover{background:var(--accent-strong)}
+      @media (prefers-color-scheme: dark){.btn-primary{color:#08130d}}
+      .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+      .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+      .btn-small{padding:7px 13px;min-height:38px;font-size:.88rem}
+      .hero-note{font-size:.85rem;color:var(--ink-faint);margin:12px 0 0}
+
+      /* ---------- Tabs ---------- */
+      .tabs{
+        display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 16px;background:var(--surface);
+        border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:var(--shadow);
+      }
+      .tab-btn{
+        flex:1 1 0;white-space:nowrap;border:0;background:transparent;color:var(--ink-soft);
+        font:inherit;font-weight:600;font-size:.93rem;border-radius:8px;padding:10px 12px;
+        min-height:44px;cursor:pointer;
+      }
+      .tab-btn[aria-selected="true"]{background:var(--accent);color:#fff}
+      @media (prefers-color-scheme: dark){.tab-btn[aria-selected="true"]{color:#08130d}}
+      .view{display:none}
+      .view.active{display:block}
+
+      /* ---------- Form ---------- */
+      .card{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:20px;box-shadow:var(--shadow);margin-bottom:14px;
+      }
+      .field-label{display:block;font-weight:600;margin-bottom:8px}
+      .text-input{
+        width:100%;font:inherit;color:var(--ink);background:var(--surface);
+        border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-height:46px;
+      }
+      .text-input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+      .progress-row{display:flex;align-items:center;gap:12px;margin:2px 0 16px}
+      .progress-track{flex:1;height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+      .progress-fill{height:100%;width:0%;background:var(--accent);border-radius:99px;transition:width .25s ease}
+      .progress-text{font-size:.86rem;color:var(--ink-soft);white-space:nowrap;font-weight:600}
+      .q-card.invalid{border-color:var(--warn)}
+      .q-head{display:flex;gap:12px;margin-bottom:12px}
+      .q-num{
+        flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--accent-soft);
+        color:var(--accent-strong);font-weight:800;font-size:.92rem;
+        display:flex;align-items:center;justify-content:center;margin-top:1px;
+      }
+      .q-title{font-weight:600;font-size:1.02rem;line-height:1.4}
+      .q-hint{font-size:.83rem;color:var(--ink-faint);font-weight:400}
+      .q-err{display:none;color:var(--warn);font-size:.86rem;font-weight:600;margin-top:10px}
+      .q-card.invalid .q-err{display:block}
+      .options{display:grid;gap:8px}
+      @media (min-width:620px){.options.two-col{grid-template-columns:1fr 1fr}}
+      .opt{
+        display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:10px;
+        padding:11px 13px;cursor:pointer;min-height:48px;background:var(--surface);
+        transition:border-color .12s ease,background .12s ease;
+      }
+      .opt:hover{border-color:var(--accent)}
+      .opt input{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto;margin:0}
+      .opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+      .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+      .scale .opt{flex-direction:column;gap:5px;padding:12px 6px;text-align:center;justify-content:center}
+      .scale .opt input{margin:0}
+      .scale-num{font-weight:800;font-size:1.05rem}
+      .scale-cap{font-size:.72rem;color:var(--ink-soft);line-height:1.3}
+      .form-error{
+        display:none;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);
+        border-radius:10px;padding:12px 14px;font-weight:600;margin-bottom:14px;
+      }
+      .form-error.show{display:block}
+      .submit-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+      .submit-note{font-size:.86rem;color:var(--ink-faint)}
+
+      /* ---------- Receipt ---------- */
+      .receipt-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+      .check-badge{
+        flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--accent);
+        display:flex;align-items:center;justify-content:center;color:#fff;
+      }
+      @media (prefers-color-scheme: dark){.check-badge{color:#08130d}}
+      .receipt-head h2{margin:0 0 4px;font-size:1.3rem}
+      .receipt-head p{margin:0;color:var(--ink-soft)}
+      .code-box{
+        display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+        background:var(--accent-soft);border:1px dashed var(--accent);border-radius:12px;
+        padding:14px 16px;margin:16px 0;
+      }
+      .code-box .code{font-size:1.45rem;font-weight:800;letter-spacing:.06em;color:var(--accent-strong)}
+      .code-box .code-label{font-size:.82rem;color:var(--ink-soft)}
+      table.answers{width:100%;border-collapse:collapse;font-size:.95rem}
+      table.answers th,table.answers td{
+        text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);
+      }
+      table.answers th{width:44%;font-weight:600;color:var(--ink-soft)}
+      table.answers tr:last-child th,table.answers tr:last-child td{border-bottom:0}
+      .receipt-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+
+      /* ---------- Lookup / creator ---------- */
+      .lookup-row{display:flex;flex-wrap:wrap;gap:10px}
+      .lookup-row .text-input{flex:1 1 220px}
+      .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+      .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+      .stat .stat-num{font-size:1.7rem;font-weight:800;line-height:1.1}
+      .stat .stat-label{font-size:.85rem;color:var(--ink-soft)}
+      .chart-q{font-weight:600;margin-bottom:10px}
+      .bar-row{display:grid;grid-template-columns:minmax(110px,38%) 1fr auto;gap:10px;align-items:center;margin-bottom:7px;font-size:.9rem}
+      .bar-row .bar-label{color:var(--ink-soft)}
+      .bar-track{height:12px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+      .bar-fill{height:100%;background:var(--accent);border-radius:99px}
+      .bar-val{font-weight:600;white-space:nowrap}
+      .avg-line{margin-top:8px;font-size:.9rem;color:var(--ink-soft)}
+      .avg-line b{color:var(--ink)}
+      .resp-list{display:grid;gap:10px}
+      .resp-item{
+        display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;
+        border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface);
+      }
+      .resp-item .meta{font-size:.9rem;color:var(--ink-soft)}
+      .resp-item .meta b{color:var(--ink)}
+      .empty{
+        border:1px dashed var(--line);border-radius:var(--radius);padding:26px 18px;text-align:center;
+        color:var(--ink-faint);background:var(--surface);
+      }
+      .section-title{font-size:1.12rem;font-weight:700;margin:22px 0 10px}
+      .toast{
+        position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+        background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-weight:600;
+        font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+        max-width:calc(100vw - 32px);text-align:center;z-index:50;box-shadow:var(--shadow);
+      }
+      .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+      footer{margin-top:34px;text-align:center;color:var(--ink-faint);font-size:.85rem}
+      @media (max-width:560px){
+        .hero{padding:20px 16px}
+        .hero h1{font-size:1.38rem}
+        .card{padding:16px}
+        table.answers th{width:40%}
+        .scale{gap:6px}
+        .scale-cap{display:none}
+        .bar-row{grid-template-columns:minmax(90px,34%) 1fr auto}
+      }
+      @media (prefers-reduced-motion: reduce){
+        *{transition:none !important}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= HEADER ================= -->
+      <header class="hero">
+        <p class="kicker">Bài thu hoạch thực hành · Bài 2</p>
+        <h1>Khảo sát thói quen mua sắm trực tuyến của người tiêu dùng trẻ tại Việt Nam</h1>
+        <p class="lead">Form thu thập thông tin khảo sát thị trường dưới dạng trắc nghiệm gồm 10 câu hỏi. Người làm bài nhận được một bản sao phiếu trả lời có mã phiếu riêng; người tạo form xem được tổng hợp kết quả và xuất toàn bộ phiếu ra file CSV.</p>
+        <div class="chips" aria-label="Thông tin người nộp bài">
+          <span class="chip">Họ tên: <b>Phạm Hữu Hoà</b></span>
+          <span class="chip">MSSV: <b>26810220200</b></span>
+          <span class="chip">Ngành: <b>Quản lý công nghiệp</b></span>
+          <span class="chip">Trường: <b>Đại học Điện Lực</b></span>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="btn-download-self">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Tải file Bài 2 (.html) về máy
+          </button>
+          <button type="button" class="btn btn-ghost" id="btn-goto-creator-top">Xem phần người tạo form</button>
+        </div>
+        <p class="hero-note">Nút tải ở trên lưu toàn bộ form này thành một file HTML duy nhất — mở được trên mọi máy, không cần mạng, dùng để nộp bài hoặc lưu trữ.</p>
+      </header>
+
+      <!-- ================= TABS ================= -->
+      <nav class="tabs" role="tablist" aria-label="Chuyển chế độ xem">
+        <button type="button" class="tab-btn" role="tab" id="tabbtn-form" aria-selected="true" data-view="view-form">Điền khảo sát</button>
+        <button type="button" class="tab-btn" role="tab" id="tabbtn-lookup" aria-selected="false" data-view="view-lookup">Tra cứu phiếu</button>
+        <button type="button" class="tab-btn" role="tab" id="tabbtn-creator" aria-selected="false" data-view="view-creator">Người tạo · Kết quả</button>
+      </nav>
+
+      <!-- ================= VIEW: FORM ================= -->
+      <section class="view active" id="view-form" role="tabpanel" aria-labelledby="tabbtn-form">
+        <div id="form-area">
+          <div class="card">
+            <label class="field-label" for="respondent-name">Họ tên người trả lời <span style="color:var(--ink-faint);font-weight:400">(không bắt buộc — ghi để dễ nhận diện phiếu)</span></label>
+            <input class="text-input" type="text" id="respondent-name" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="name" />
+          </div>
+
+          <div class="progress-row" aria-hidden="true">
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+            <div class="progress-text" id="progress-text">Đã trả lời 0/10 câu</div>
+          </div>
+
+          <div class="form-error" id="form-error" role="alert"></div>
+          <div id="questions"></div>
+
+          <div class="submit-row">
+            <button type="button" class="btn btn-primary" id="btn-submit" style="font-size:1rem;padding:13px 26px">Nộp phiếu khảo sát</button>
+            <span class="submit-note">Nộp xong, bạn nhận ngay mã phiếu và bản sao câu trả lời để tải về máy.</span>
+          </div>
+        </div>
+
+        <div id="receipt-area" hidden></div>
+      </section>
+
+      <!-- ================= VIEW: LOOKUP ================= -->
+      <section class="view" id="view-lookup" role="tabpanel" aria-labelledby="tabbtn-lookup">
+        <div class="card">
+          <label class="field-label" for="lookup-code">Nhập mã phiếu đã nhận khi nộp bài</label>
+          <div class="lookup-row">
+            <input class="text-input" type="text" id="lookup-code" placeholder="Ví dụ: KS-7K2P9Q" style="text-transform:uppercase" />
+            <button type="button" class="btn btn-primary" id="btn-lookup">Tra cứu</button>
+          </div>
+          <p class="hero-note">Tra cứu áp dụng cho các phiếu đã nộp trong lần mở trang này. Muốn giữ phiếu lâu dài, hãy tải bản sao phiếu (.html hoặc .txt) về máy ngay sau khi nộp.</p>
+        </div>
+        <div id="lookup-result"></div>
+      </section>
+
+      <!-- ================= VIEW: CREATOR ================= -->
+      <section class="view" id="view-creator" role="tabpanel" aria-labelledby="tabbtn-creator">
+        <div class="stat-grid">
+          <div class="stat"><div class="stat-num" id="stat-total">0</div><div class="stat-label">Tổng số phiếu đã thu</div></div>
+          <div class="stat"><div class="stat-num" id="stat-avg">—</div><div class="stat-label">Điểm hài lòng trung bình (câu 9, thang 5)</div></div>
+          <div class="stat"><div class="stat-num" id="stat-latest">—</div><div class="stat-label">Phiếu gần nhất</div></div>
+        </div>
+        <div class="submit-row" style="margin-bottom:6px">
+          <button type="button" class="btn btn-primary" id="btn-export-csv">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Xuất toàn bộ kết quả (.csv)
+          </button>
+          <span class="submit-note">File CSV mở bằng Excel — đây là bản sao dữ liệu dành cho người tạo form, nên xuất về máy sau mỗi buổi thu thập.</span>
+        </div>
+
+        <h2 class="section-title">Tổng hợp theo từng câu hỏi</h2>
+        <div id="charts"></div>
+
+        <h2 class="section-title">Danh sách phiếu đã thu</h2>
+        <div id="resp-list"></div>
+      </section>
+
+      <footer>Bài 2 — Form khảo sát thị trường · Chủ đề: thói quen mua sắm trực tuyến của người tiêu dùng trẻ tại Việt Nam</footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+    (function(){
+      "use strict";
+
+      /* ================= Dữ liệu câu hỏi ================= */
+      var QUESTIONS = [
+        { id:"q1", type:"single", title:"Giới tính của bạn?",
+          options:["Nam","Nữ","Khác"] },
+        { id:"q2", type:"single", title:"Độ tuổi của bạn?",
+          options:["Dưới 18 tuổi","18 – 22 tuổi","23 – 27 tuổi","28 – 35 tuổi","Trên 35 tuổi"] },
+        { id:"q3", type:"single", title:"Nghề nghiệp hiện tại của bạn?",
+          options:["Học sinh","Sinh viên","Nhân viên văn phòng","Kinh doanh tự do","Khác"] },
+        { id:"q4", type:"single", title:"Bạn mua sắm trực tuyến với tần suất như thế nào?",
+          options:["Hằng tuần","2 – 3 lần mỗi tháng","1 lần mỗi tháng","Thỉnh thoảng (vài tháng 1 lần)","Chưa từng mua sắm trực tuyến"] },
+        { id:"q5", type:"multi", title:"Bạn thường mua sắm trên những nền tảng nào?",
+          options:["Shopee","TikTok Shop","Lazada","Tiki","Facebook","Website chính hãng"] },
+        { id:"q6", type:"multi", title:"Nhóm sản phẩm bạn mua trực tuyến thường xuyên nhất?",
+          options:["Thời trang","Mỹ phẩm – chăm sóc cá nhân","Đồ điện tử","Thực phẩm – đồ uống","Sách & văn phòng phẩm","Đồ gia dụng"] },
+        { id:"q7", type:"single", title:"Yếu tố quan trọng nhất ảnh hưởng đến quyết định mua hàng của bạn?",
+          options:["Giá cả","Đánh giá của người mua trước","Thương hiệu","Miễn phí vận chuyển","Chương trình khuyến mãi"] },
+        { id:"q8", type:"single", title:"Chi tiêu trung bình mỗi tháng của bạn cho mua sắm trực tuyến?",
+          options:["Dưới 500 nghìn đồng","500 nghìn – 1 triệu đồng","1 – 3 triệu đồng","Trên 3 triệu đồng"] },
+        { id:"q9", type:"scale", title:"Mức độ hài lòng của bạn với trải nghiệm mua sắm trực tuyến hiện nay?",
+          options:["1","2","3","4","5"],
+          scaleCaps:["Rất không hài lòng","Không hài lòng","Bình thường","Hài lòng","Rất hài lòng"] },
+        { id:"q10", type:"single", title:"Bạn có sẵn sàng giới thiệu nền tảng mua sắm yêu thích cho bạn bè không?",
+          options:["Chắc chắn có","Có thể","Chưa chắc chắn","Không"] }
+      ];
+
+      var responses = []; // chỉ giữ trong phiên mở trang này
+
+      /* ================= Tiện ích ================= */
+      function $(id){ return document.getElementById(id); }
+      function esc(s){
+        return String(s == null ? "" : s)
+          .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+          .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+      }
+      var toastTimer = null;
+      function toast(msg){
+        var t = $("toast"); t.textContent = msg; t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+      }
+      function download(filename, content, mime){
+        var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+      }
+      function makeCode(){
+        var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "";
+        for (var i = 0; i < 6; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+        return "KS-" + s;
+      }
+      function fmtTime(d){
+        return d.toLocaleString("vi-VN", { hour12:false });
+      }
+      function answerText(resp, q){
+        var v = resp.answers[q.id];
+        if (v == null || (Array.isArray(v) && v.length === 0)) return "—";
+        if (q.type === "scale"){
+          var n = parseInt(v, 10);
+          return n + " / 5 — " + q.scaleCaps[n - 1];
+        }
+        if (Array.isArray(v)) return v.join("; ");
+        return v;
+      }
+
+      /* ================= Dựng form ================= */
+      function renderForm(){
+        var box = $("questions");
+        var html = "";
+        QUESTIONS.forEach(function(q, qi){
+          html += '<div class="card q-card" id="card-' + q.id + '" data-qid="' + q.id + '">';
+          html += '<div class="q-head"><div class="q-num">' + (qi + 1) + '</div>';
+          html += '<div><div class="q-title">' + esc(q.title);
+          if (q.type === "multi") html += ' <span class="q-hint">(chọn một hoặc nhiều đáp án)</span>';
+          if (q.type === "scale") html += ' <span class="q-hint">(chấm điểm từ 1 đến 5)</span>';
+          html += '</div></div></div>';
+          if (q.type === "scale"){
+            html += '<div class="scale" role="radiogroup" aria-label="' + esc(q.title) + '">';
+            q.options.forEach(function(opt, oi){
+              html += '<label class="opt"><input type="radio" name="' + q.id + '" value="' + esc(opt) + '" />'
+                    + '<span class="scale-num">' + esc(opt) + '</span>'
+                    + '<span class="scale-cap">' + esc(q.scaleCaps[oi]) + '</span></label>';
+            });
+            html += '</div>';
+          } else {
+            var inputType = q.type === "multi" ? "checkbox" : "radio";
+            html += '<div class="options' + (q.options.length > 3 && q.type !== "multi" ? " two-col" : "") + '">';
+            q.options.forEach(function(opt){
+              html += '<label class="opt"><input type="' + inputType + '" name="' + q.id + '" value="' + esc(opt) + '" /><span>' + esc(opt) + '</span></label>';
+            });
+            html += '</div>';
+          }
+          html += '<div class="q-err">Bạn chưa trả lời câu này.</div>';
+          html += '</div>';
+        });
+        box.innerHTML = html;
+        box.addEventListener("change", function(){
+          updateProgress();
+          QUESTIONS.forEach(function(q){
+            if (isAnswered(q)) $("card-" + q.id).classList.remove("invalid");
+          });
+        });
+      }
+
+      function getAnswer(q){
+        var inputs = document.querySelectorAll('input[name="' + q.id + '"]');
+        if (q.type === "multi"){
+          var vals = [];
+          inputs.forEach(function(inp){ if (inp.checked) vals.push(inp.value); });
+          return vals;
+        }
+        var found = null;
+        inputs.forEach(function(inp){ if (inp.checked) found = inp.value; });
+        return found;
+      }
+      function isAnswered(q){
+        var v = getAnswer(q);
+        return q.type === "multi" ? v.length > 0 : v !== null;
+      }
+      function updateProgress(){
+        var done = QUESTIONS.filter(isAnswered).length;
+        $("progress-fill").style.width = (done / QUESTIONS.length * 100) + "%";
+        $("progress-text").textContent = "Đã trả lời " + done + "/" + QUESTIONS.length + " câu";
+      }
+
+      /* ================= Nộp phiếu ================= */
+      function submit(){
+        var missing = QUESTIONS.filter(function(q){ return !isAnswered(q); });
+        QUESTIONS.forEach(function(q){
+          $("card-" + q.id).classList.toggle("invalid", !isAnswered(q));
+        });
+        if (missing.length > 0){
+          var err = $("form-error");
+          err.textContent = "Còn " + missing.length + " câu chưa trả lời (đã đánh dấu đỏ bên dưới). Bạn vui lòng hoàn thành hết 10 câu rồi nộp lại.";
+          err.classList.add("show");
+          var first = $("card-" + missing[0].id);
+          if (first) first.scrollIntoView({ behavior:"smooth", block:"center" });
+          return;
+        }
+        $("form-error").classList.remove("show");
+        var answers = {};
+        QUESTIONS.forEach(function(q){ answers[q.id] = getAnswer(q); });
+        var resp = {
+          code: makeCode(),
+          name: $("respondent-name").value.trim(),
+          time: new Date(),
+          answers: answers
+        };
+        responses.push(resp);
+        showReceipt(resp, $("receipt-area"));
+        $("form-area").hidden = true;
+        $("receipt-area").hidden = false;
+        $("receipt-area").scrollIntoView({ behavior:"smooth", block:"start" });
+        renderCreator();
+        toast("Đã ghi nhận phiếu " + resp.code);
+      }
+
+      /* ================= Bản sao phiếu ================= */
+      function receiptHTML(resp){
+        var rows = "";
+        QUESTIONS.forEach(function(q, i){
+          rows += "<tr><th>" + (i + 1) + ". " + esc(q.title) + "</th><td>" + esc(answerText(resp, q)) + "</td></tr>";
+        });
+        return '<div class="card">'
+          + '<div class="receipt-head"><div class="check-badge">'
+          + '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+          + '</div><div><h2>Nộp phiếu thành công</h2>'
+          + '<p>Đây là bản sao phiếu trả lời của bạn — ghi nhận đồng thời cho người làm bài và người tạo form. Hãy tải bản sao về máy để lưu giữ.</p></div></div>'
+          + '<div class="code-box"><div><div class="code-label">Mã phiếu của bạn</div><div class="code">' + esc(resp.code) + '</div></div>'
+          + '<div style="text-align:right"><div class="code-label">Thời gian nộp</div><div style="font-weight:600">' + esc(fmtTime(resp.time)) + '</div>'
+          + (resp.name ? '<div class="code-label">Người trả lời: ' + esc(resp.name) + '</div>' : '')
+          + '</div></div>'
+          + '<table class="answers">' + rows + '</table>'
+          + '<div class="receipt-actions">'
+          + '<button type="button" class="btn btn-primary" data-dl="html" data-code="' + esc(resp.code) + '">Tải bản sao phiếu (.html)</button>'
+          + '<button type="button" class="btn btn-ghost" data-dl="txt" data-code="' + esc(resp.code) + '">Tải bản sao phiếu (.txt)</button>'
+          + '<button type="button" class="btn btn-ghost" data-act="new">Điền phiếu mới</button>'
+          + '</div></div>';
+      }
+      function showReceipt(resp, container){
+        container.innerHTML = receiptHTML(resp);
+      }
+      function receiptFileHTML(resp){
+        var rows = "";
+        QUESTIONS.forEach(function(q, i){
+          rows += "<tr><th>" + (i + 1) + ". " + esc(q.title) + "</th><td>" + esc(answerText(resp, q)) + "</td></tr>";
+        });
+        return '<!doctype html>\n<html lang="vi"><head><meta charset="utf-8" />'
+          + '<meta name="viewport" content="width=device-width, initial-scale=1" />'
+          + '<title>Phiếu trả lời ' + esc(resp.code) + ' — Khảo sát mua sắm trực tuyến</title>'
+          + '<style>body{font-family:Arial,"Segoe UI",sans-serif;max-width:760px;margin:32px auto;padding:0 18px;color:#15211b;line-height:1.55}'
+          + 'h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 8px}'
+          + '.meta{color:#48564e;font-size:14px}table{width:100%;border-collapse:collapse;margin-top:10px}'
+          + 'th,td{border:1px solid #d9e0da;padding:9px 11px;text-align:left;vertical-align:top;font-size:14.5px}'
+          + 'th{width:46%;background:#eef2ee}.code{font-size:22px;font-weight:700;letter-spacing:.05em;color:#075c40}'
+          + '.box{border:1.5px dashed #0b7a55;border-radius:10px;padding:12px 16px;margin:16px 0;background:#f2f8f4}'
+          + 'footer{margin-top:26px;color:#7c8a81;font-size:13px}</style></head><body>'
+          + '<p style="color:#0b7a55;font-weight:700;font-size:13px;letter-spacing:.06em">BÀI 2 — FORM KHẢO SÁT THỊ TRƯỜNG</p>'
+          + '<h1>Khảo sát thói quen mua sắm trực tuyến của người tiêu dùng trẻ tại Việt Nam</h1>'
+          + '<p class="meta">Bản sao phiếu trả lời — ghi nhận cho người làm bài và người tạo form.</p>'
+          + '<div class="box"><div class="meta">Mã phiếu</div><div class="code">' + esc(resp.code) + '</div>'
+          + '<div class="meta">Thời gian nộp: ' + esc(fmtTime(resp.time)) + (resp.name ? ' · Người trả lời: ' + esc(resp.name) : '') + '</div></div>'
+          + '<h2>Nội dung trả lời</h2><table>' + rows + '</table>'
+          + '<footer>Phiếu nộp bài của: Phạm Hữu Hoà — MSSV 26810220200 — Ngành Quản lý công nghiệp — Trường Đại học Điện Lực.</footer>'
+          + '</body></html>';
+      }
+      function receiptFileTXT(resp){
+        var lines = [];
+        lines.push("BÀI 2 — FORM KHẢO SÁT THỊ TRƯỜNG");
+        lines.push("Chủ đề: Khảo sát thói quen mua sắm trực tuyến của người tiêu dùng trẻ tại Việt Nam");
+        lines.push("Bản sao phiếu trả lời — ghi nhận cho người làm bài và người tạo form.");
+        lines.push("");
+        lines.push("Mã phiếu: " + resp.code);
+        lines.push("Thời gian nộp: " + fmtTime(resp.time));
+        if (resp.name) lines.push("Người trả lời: " + resp.name);
+        lines.push("");
+        lines.push("NỘI DUNG TRẢ LỜI");
+        lines.push("----------------------------------------");
+        QUESTIONS.forEach(function(q, i){
+          lines.push((i + 1) + ". " + q.title);
+          lines.push("   → " + answerText(resp, q));
+        });
+        lines.push("----------------------------------------");
+        lines.push("Phiếu nộp bài của: Phạm Hữu Hoà — MSSV 26810220200 — Ngành Quản lý công nghiệp — Trường Đại học Điện Lực.");
+        return lines.join("\r\n");
+      }
+      function findResponse(code){
+        code = (code || "").trim().toUpperCase();
+        for (var i = 0; i < responses.length; i++) if (responses[i].code === code) return responses[i];
+        return null;
+      }
+      document.addEventListener("click", function(e){
+        var dl = e.target.closest("[data-dl]");
+        if (dl){
+          var resp = findResponse(dl.getAttribute("data-code"));
+          if (!resp) { toast("Không tìm thấy phiếu trong phiên này."); return; }
+          if (dl.getAttribute("data-dl") === "html")
+            download("Phieu_tra_loi_" + resp.code + ".html", receiptFileHTML(resp), "text/html;charset=utf-8");
+          else
+            download("Phieu_tra_loi_" + resp.code + ".txt", receiptFileTXT(resp), "text/plain;charset=utf-8");
+          toast("Đã tải bản sao phiếu " + resp.code + " về máy.");
+          return;
+        }
+        var act = e.target.closest("[data-act='new']");
+        if (act) resetForm();
+      });
+      function resetForm(){
+        $("receipt-area").hidden = true;
+        $("receipt-area").innerHTML = "";
+        $("form-area").hidden = false;
+        document.querySelectorAll('#questions input').forEach(function(inp){ inp.checked = false; });
+        QUESTIONS.forEach(function(q){ $("card-" + q.id).classList.remove("invalid"); });
+        $("form-error").classList.remove("show");
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ================= Tra cứu ================= */
+      function lookup(){
+        var code = $("lookup-code").value;
+        var box = $("lookup-result");
+        var resp = findResponse(code);
+        if (!code.trim()){
+          box.innerHTML = '<div class="empty">Bạn hãy nhập mã phiếu (dạng KS-XXXXXX) rồi bấm Tra cứu.</div>';
+          return;
+        }
+        if (!resp){
+          box.innerHTML = '<div class="empty">Không tìm thấy phiếu <b>' + esc(code.trim().toUpperCase()) + '</b> trong lần mở trang này. '
+            + 'Phiếu chỉ tra cứu được trong cùng phiên đã nộp; nếu bạn đã tải bản sao (.html / .txt) về máy, hãy mở file đó để xem lại.</div>';
+          return;
+        }
+        showReceipt(resp, box);
+        toast("Đã tìm thấy phiếu " + resp.code);
+      }
+
+      /* ================= Người tạo: thống kê ================= */
+      function renderCreator(){
+        $("stat-total").textContent = responses.length;
+        var scaleVals = responses.map(function(r){ return parseInt(r.answers.q9, 10); }).filter(function(n){ return !isNaN(n); });
+        $("stat-avg").textContent = scaleVals.length
+          ? (scaleVals.reduce(function(a,b){ return a+b; }, 0) / scaleVals.length).toFixed(1).replace(".", ",")
+          : "—";
+        $("stat-latest").textContent = responses.length ? responses[responses.length - 1].code : "—";
+
+        var charts = $("charts");
+        if (responses.length === 0){
+          charts.innerHTML = '<div class="empty">Chưa có phiếu nào được nộp trong phiên này. Khi có người điền form, biểu đồ tổng hợp từng câu sẽ hiện ở đây.</div>';
+        } else {
+          var html = "";
+          QUESTIONS.forEach(function(q, qi){
+            var counts = {};
+            q.options.forEach(function(o){ counts[o] = 0; });
+            responses.forEach(function(r){
+              var v = r.answers[q.id];
+              if (Array.isArray(v)) v.forEach(function(x){ if (counts[x] != null) counts[x]++; });
+              else if (v != null && counts[v] != null) counts[v]++;
+            });
+            var max = Math.max.apply(null, q.options.map(function(o){ return counts[o]; }).concat([1]));
+            html += '<div class="card"><div class="chart-q">Câu ' + (qi + 1) + '. ' + esc(q.title) + '</div>';
+            q.options.forEach(function(o){
+              var c = counts[o];
+              var pct = responses.length ? Math.round(c / responses.length * 100) : 0;
+              var label = q.type === "scale" ? (o + " — " + q.scaleCaps[parseInt(o,10) - 1]) : o;
+              html += '<div class="bar-row"><span class="bar-label">' + esc(label) + '</span>'
+                    + '<span class="bar-track"><span class="bar-fill" style="display:block;width:' + (c / max * 100) + '%"></span></span>'
+                    + '<span class="bar-val">' + c + ' phiếu · ' + pct + '%</span></div>';
+            });
+            if (q.type === "scale" && scaleVals.length){
+              html += '<div class="avg-line">Điểm trung bình: <b>' + $("stat-avg").textContent + ' / 5</b></div>';
+            }
+            html += '</div>';
+          });
+          charts.innerHTML = html;
+        }
+
+        var list = $("resp-list");
+        if (responses.length === 0){
+          list.innerHTML = '<div class="empty">Danh sách phiếu trống. Mỗi phiếu nộp thành công sẽ xuất hiện tại đây kèm nút tải bản sao.</div>';
+        } else {
+          var lh = "";
+          responses.slice().reverse().forEach(function(r){
+            lh += '<div class="resp-item"><div class="meta"><b>' + esc(r.code) + '</b> · ' + esc(fmtTime(r.time))
+               + (r.name ? ' · ' + esc(r.name) : ' · (không ghi tên)') + '</div>'
+               + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+               + '<button type="button" class="btn btn-ghost btn-small" data-dl="html" data-code="' + esc(r.code) + '">Tải phiếu (.html)</button>'
+               + '<button type="button" class="btn btn-ghost btn-small" data-dl="txt" data-code="' + esc(r.code) + '">Tải phiếu (.txt)</button>'
+               + '</div></div>';
+          });
+          list.innerHTML = lh;
+        }
+      }
+      function csvCell(s){
+        s = String(s == null ? "" : s);
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      function exportCSV(){
+        if (responses.length === 0){ toast("Chưa có phiếu nào để xuất CSV."); return; }
+        var header = ["Mã phiếu","Thời gian nộp","Người trả lời"].concat(QUESTIONS.map(function(q, i){ return "Câu " + (i + 1) + ": " + q.title; }));
+        var rows = [header.map(csvCell).join(",")];
+        responses.forEach(function(r){
+          var row = [r.code, fmtTime(r.time), r.name || ""].concat(QUESTIONS.map(function(q){ return answerText(r, q); }));
+          rows.push(row.map(csvCell).join(","));
+        });
+        download("Ket_qua_khao_sat.csv", "\ufeff" + rows.join("\r\n"), "text/csv;charset=utf-8");
+        toast("Đã xuất " + responses.length + " phiếu ra file CSV.");
+      }
+
+      /* ================= Tải chính file Bài 2 về máy ================= */
+      function downloadSelf(){
+        var clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll("input").forEach(function(inp){
+          if (inp.type === "radio" || inp.type === "checkbox") inp.removeAttribute("checked");
+          else inp.removeAttribute("value");
+        });
+        var html = "<!doctype html>\n" + clone.outerHTML;
+        download("Bai_2_Form_khao_sat_thi_truong.html", html, "text/html;charset=utf-8");
+        toast("Đã tải file Bài 2 về máy — mở file vừa tải để dùng offline hoặc nộp bài.");
+      }
+
+      /* ================= Tabs ================= */
+      function switchView(viewId){
+        document.querySelectorAll(".tab-btn").forEach(function(b){
+          b.setAttribute("aria-selected", b.getAttribute("data-view") === viewId ? "true" : "false");
+        });
+        document.querySelectorAll(".view").forEach(function(v){
+          v.classList.toggle("active", v.id === viewId);
+        });
+        if (viewId === "view-creator") renderCreator();
+      }
+      document.querySelectorAll(".tab-btn").forEach(function(b){
+        b.addEventListener("click", function(){ switchView(b.getAttribute("data-view")); });
+      });
+
+      /* ================= Gắn sự kiện ================= */
+      $("btn-submit").addEventListener("click", submit);
+      $("btn-lookup").addEventListener("click", lookup);
+      $("lookup-code").addEventListener("keydown", function(e){ if (e.key === "Enter") lookup(); });
+      $("btn-export-csv").addEventListener("click", exportCSV);
+      $("btn-download-self").addEventListener("click", downloadSelf);
+      $("btn-goto-creator-top").addEventListener("click", function(){ switchView("view-creator"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+      renderForm();
+      renderCreator();
+      updateProgress();
+    })();
+    </script>
+  </body>
+</html>
